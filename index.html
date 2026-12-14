@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Readback</title>
+<meta name="description" content="Guide planes home with your voice. Pilots repeat every instruction, and sometimes they get it wrong. Catch them.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section id="map" aria-label="Airspace">
+    <svg id="sky" viewBox="0 0 44 30" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top view of the airspace and runway 26 left">
+      <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b2f5c"/><stop offset="1" stop-color="#3a1d4a"/></linearGradient></defs>
+      <rect width="44" height="30" fill="url(#sea)"/>
+      <path d="M0 18C5 15 8 19 13 17S17 8 24 7 33 12 37 9 41 3 44 4V0H0Z" fill="#a4505c"/>
+      <path d="M0 16C5 13.5 8 17 12.500 15.500S16 7 23.500 6 33 10.500 36.500 7.500 41 2 44 2.500V0H0Z" fill="#c66a5c"/>
+      <path d="M9 30C12 25 18 27 22 24S30 22 33 25 38 28 39 30Z" fill="#a4505c"/>
+      <path d="M11 30C14 26.500 18.500 28 22.500 25.500S30 24 32 26.500 36 29 37 30Z" fill="#c66a5c"/>
+      <g id="field"></g><g id="trails"></g><g id="planes"></g>
+    </svg>
+    <div id="hud"><span><b id="time">4:00</b> left</span><span><b id="landed">0</b> landed</span><span><b id="caught">0</b> caught</span><span id="strikes" aria-label="Strikes"></span></div>
+  </section>
+  <aside>
+    <h1>Readback</h1>
+    <ol id="log" aria-live="polite"></ol>
+    <div id="radio">
+      <button id="talk" type="button" hidden><b>Hold to talk</b><small>or hold Space</small></button>
+      <form id="type"><input id="line" autocomplete="off" aria-label="Type an instruction" placeholder="whale 2 left 270"><button>Send</button></form>
+      <button id="stop" type="button" hidden>Stop and play</button>
+      <p id="state" aria-live="polite"></p>
+    </div>
+  </aside>
+</main>
+<dialog id="intro" closedby="none">
+  <h2>Readback</h2>
+  <p>You run the tower. Planes move only when you tell them to, and every pilot repeats your instruction back.</p>
+  <p><strong>Some readbacks are wrong.</strong> The game decides when a pilot mishears, so listen. Correct them before it costs you.</p>
+  <ul>
+    <li>Keep planes 3 miles or 1,000 feet apart.</li>
+    <li>To land: come from the east on about heading 260, at 3,000 feet or lower, then “cleared to land”.</li>
+    <li>Three strikes end the shift.</li>
+  </ul>
+  <div class="go"><button id="voice" type="button">Sign in and use your voice</button><button id="show" type="button">Watch a shift first</button><button id="practice" type="button">Practise by typing</button></div>
+  <p class="fine" id="note">Your voice goes to Pollinations models on your own balance: about 5 cents of paid credit a shift, or about 1 cent of quest credit with a slower radio. Watching and typing are free and need no account.</p>
+  <p class="fine"><a href="https://pollinations.ai/?ref=badge">Made with pollinations.ai</a></p>
+</dialog>
+<dialog id="end" closedby="none"><h2 id="verdict"></h2><dl id="sum"></dl><div class="go"><button id="again" type="button">Another shift</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/sdk@5.1.0-alpha.51/dist/index.browser.min.js" integrity="sha384-cfPs+QNbYTuPiJId/+cvo4FIIfvaXsDccMmJKV/pm+ePRcaESR1X5AQMl0QlnJ7E" crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
