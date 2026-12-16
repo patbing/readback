@@ -26,11 +26,9 @@ Try “Whale two, turn left heading two seven zero, descend and maintain three t
 
 The model never sees positions or the score, and never decides what is right.
 
-## Paid credit and quest credit
+## Credit
 
-Realtime sessions accept only paid credit today. If one cannot open, the game switches to a second radio that runs on quest credit: `openai/whisper-large-v3` hears the instruction, the same code reads it, and your browser's voice answers. It is slower, so the clock waits during each answer.
-
-In our tests an instruction was about 0.2 cents on the realtime radio, and less on the other one.
+Everything runs on your own balance, quest credit included: the realtime radio cost under 0.2 cents an instruction in our tests, a few cents a shift. If a realtime session cannot open, the game switches to a slower second radio: `openai/whisper-large-v3` hears the instruction, the same code reads it, and your browser's voice answers, while the clock waits.
 
 ## How it was tested
 

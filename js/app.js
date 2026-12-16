@@ -234,7 +234,7 @@ async function connect() {
     try {
         radio = await openAnyRadio();
         start("voice");
-        if (radio.stopsClock) line("arrive", "Realtime voice did not open; it usually needs paid credit. This shift uses the slower radio, and the clock waits while a pilot answers.");
+        if (radio.stopsClock) line("arrive", "Realtime voice did not open, so this shift uses the slower radio. The clock waits while a pilot answers.");
     } catch (error) {
         $("note").textContent = explain(error);
     }
